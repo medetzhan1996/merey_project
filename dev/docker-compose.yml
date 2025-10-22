@@ -1,0 +1,16 @@
+version: '3.7'
+name: diplom-dev-s
+
+services:
+    backend:
+        build:
+            context: ../backend
+            dockerfile: ./Dockerfile.dev
+        volumes:
+            - ../backend:/backend
+        command: /start.sh
+        entrypoint: /entrypoint.sh
+        env_file: .env
+        ports:
+            - "8008:8000"
+    
